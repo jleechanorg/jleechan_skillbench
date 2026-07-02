@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /verifier
+plugins: json-ctrf-0.3.5
+collecting ... collected 7 items
+
+../verifier/test_outputs.py::TestScheduler::test_scheduler_file_exists_and_imports PASSED [ 14%]
+../verifier/test_outputs.py::TestScheduler::test_scheduler_runs_without_crashing_on_tiny_trace FAILED [ 28%]
+../verifier/test_outputs.py::TestScheduler::test_hidden_trace_feasibility[trace_path0] PASSED [ 42%]
+../verifier/test_outputs.py::TestScheduler::test_hidden_trace_feasibility[trace_path1] PASSED [ 57%]
+../verifier/test_outputs.py::TestScheduler::test_objective_quality[trace_path0] PASSED [ 71%]
+../verifier/test_outputs.py::TestScheduler::test_objective_quality[trace_path1] PASSED [ 85%]
+../verifier/test_outputs.py::TestScheduler::test_report_optional_summary PASSED [100%]
+
+=================================== FAILURES ===================================
+_______ TestScheduler.test_scheduler_runs_without_crashing_on_tiny_trace _______
+
+self = <test_outputs.TestScheduler object at 0xf0c89a916ed0>
+
+    def test_scheduler_runs_without_crashing_on_tiny_trace(self):
+        cluster = load_json(cluster_config_path())
+        tiny_trace = {
+            "metadata": {"trace_name": "tiny_trace"},
+            "horizon": 8,
+            "jobs": [
+                {
+                    "job_id": "tiny_001",
+                    "arrival_time": 0,
+                    "duration": 3,
+                    "gpu_units": 50,
+                    "cpu_units": 16,
+                    "memory_units": 64,
+                    "gpu_type": "A100",
+                    "deadline": 8,
+                    "priority": 1.0,
+                },
+                {
+                    "job_id": "tiny_002",
+                    "arrival_time": 1,
+                    "duration": 2,
+                    "gpu_units": 25,
+                    "cpu_units": 8,
+                    "memory_units": 32,
+                    "gpu_type": "A100",
+                    "deadline": 8,
+                    "priority": 1.0,
+                },
+            ],
+        }
+        scheduler = load_scheduler(scheduler_path())
+        metrics = simulate(cluster, tiny_trace, scheduler)
+>       assert metrics["accepted_jobs"] >= 1, "Scheduler should start at least one tiny-trace job"
+E       AssertionError: Scheduler should start at least one tiny-trace job
+E       assert 0 >= 1
+
+/verifier/test_outputs.py:109: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../verifier/test_outputs.py::TestScheduler::test_scheduler_file_exists_and_imports
+PASSED ../verifier/test_outputs.py::TestScheduler::test_hidden_trace_feasibility[trace_path0]
+PASSED ../verifier/test_outputs.py::TestScheduler::test_hidden_trace_feasibility[trace_path1]
+PASSED ../verifier/test_outputs.py::TestScheduler::test_objective_quality[trace_path0]
+PASSED ../verifier/test_outputs.py::TestScheduler::test_objective_quality[trace_path1]
+PASSED ../verifier/test_outputs.py::TestScheduler::test_report_optional_summary
+FAILED ../verifier/test_outputs.py::TestScheduler::test_scheduler_runs_without_crashing_on_tiny_trace
+========================= 1 failed, 6 passed in 0.62s ==========================
+REWARD:
+0

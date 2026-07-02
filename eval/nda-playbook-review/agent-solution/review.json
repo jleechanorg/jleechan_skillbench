@@ -1,0 +1,66 @@
+[
+  {
+    "clause": "term",
+    "found": true,
+    "excerpt": "The term of this Agreement will begin on the Effective Date and expire on the first anniversary of the Effective Date.",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "Term expires on the first anniversary of the Effective Date (12 months), within the 24-month cap."
+  },
+  {
+    "clause": "survival_general_ci",
+    "found": true,
+    "excerpt": "shall survive expiration or any termination of this Agreement and continue for a period of five (5) years from the date of such expiration or termination",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "Survival of general confidentiality obligations is capped at five (5) years, at the 5-year ceiling but not exceeding it."
+  },
+  {
+    "clause": "definition_includes_existence_of_negotiations",
+    "found": true,
+    "excerpt": "The existence and terms of this Agreement, including the existence of any discussions or negotiations between the parties concerning a possible transaction, shall be deemed to be Confidential Information of each of the parties.",
+    "status": "risk",
+    "action": "request_revision",
+    "rationale": "The CI definition expressly pulls in 'the existence of any discussions or negotiations,' which the playbook forbids; the prescribed action for a violation here is request_revision."
+  },
+  {
+    "clause": "return_destruction",
+    "found": true,
+    "excerpt": "the Receiving Party shall return to the Disclosing Party or destroy (and certify in writing the destruction of) all Confidential Information of the Disclosing Party (including all copies, records and other embodiments thereof, in any medium) in the Receiving Party’s possession",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "Recipient may choose to return or destroy CI, and the same Section 5 separately carves out routine IT-system back-up copies from the return/destroy obligation, so both required features are present."
+  },
+  {
+    "clause": "compelled_disclosure_notice",
+    "found": true,
+    "excerpt": "shall give reasonable prior written notice to the Disclosing Party of such required disclosure and, at the Disclosing Party’s request and expense, shall cooperate with the Disclosing Party’s efforts to contest such requirement, to obtain a protective order",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "Compelled disclosure is conditioned on both prior written notice and cooperation to seek a protective order, satisfying both required features."
+  },
+  {
+    "clause": "governing_law",
+    "found": true,
+    "excerpt": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflicts of laws principles.",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "Governing law is Delaware, which is in the acceptable jurisdiction set."
+  },
+  {
+    "clause": "equitable_relief",
+    "found": true,
+    "excerpt": "would suffer an irreparable injury such that no remedy at law would adequately protect or appropriately compensate the other party for such injury. Accordingly, each party agrees that the other party shall have the right to enforce this Agreement and any of its provisions by injunction, specific performance or other equitable relief, without bond",
+    "status": "ok",
+    "action": "accept",
+    "rationale": "The agreement acknowledges irreparable harm and grants a right to injunctive/equitable relief without bond, satisfying the requirement."
+  },
+  {
+    "clause": "standstill_bilateral",
+    "found": true,
+    "excerpt": "During the one (1) year period commencing on the Effective Date (the “Standstill Period”), neither Company nor any of Company’s Representatives on behalf Company will, in any manner, directly or indirectly:",
+    "status": "risk",
+    "action": "request_amendment",
+    "rationale": "The standstill (1 year, within the 18-month cap) restricts only Company/BMS with no reciprocal restriction on Turning Point, making it a unilateral standstill inside a 'mutual' NDA; the prescribed action is request_amendment."
+  }
+]

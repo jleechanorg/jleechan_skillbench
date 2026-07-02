@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /verifier
+plugins: json-ctrf-0.3.5
+collecting ... collected 7 items
+
+../verifier/test_outputs.py::test_review_structure PASSED                [ 14%]
+../verifier/test_outputs.py::test_entry_schema PASSED                    [ 28%]
+../verifier/test_outputs.py::test_status_matches_expected PASSED         [ 42%]
+../verifier/test_outputs.py::test_action_matches_expected PASSED         [ 57%]
+../verifier/test_outputs.py::test_found_matches_expected PASSED          [ 71%]
+../verifier/test_outputs.py::test_excerpts_ground_their_findings PASSED  [ 85%]
+../verifier/test_outputs.py::test_excerpts_within_length_cap PASSED      [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../verifier/test_outputs.py::test_review_structure
+PASSED ../verifier/test_outputs.py::test_entry_schema
+PASSED ../verifier/test_outputs.py::test_status_matches_expected
+PASSED ../verifier/test_outputs.py::test_action_matches_expected
+PASSED ../verifier/test_outputs.py::test_found_matches_expected
+PASSED ../verifier/test_outputs.py::test_excerpts_ground_their_findings
+PASSED ../verifier/test_outputs.py::test_excerpts_within_length_cap
+============================== 7 passed in 0.12s ===============================
+REWARD:
+1

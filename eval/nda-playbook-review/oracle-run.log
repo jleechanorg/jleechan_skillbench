@@ -1,0 +1,42 @@
+SOLVE_EXIT:0
+TEST_EXIT:0
+=== REWARD ===
+1
+
+=== SOLVE LOG ===
+Wrote /root/review.json with 8 entries.
+  term                                             status=ok     action=accept
+  survival_general_ci                              status=ok     action=accept
+  definition_includes_existence_of_negotiations    status=risk   action=request_revision
+  return_destruction                               status=ok     action=accept
+  compelled_disclosure_notice                      status=ok     action=accept
+  governing_law                                    status=ok     action=accept
+  equitable_relief                                 status=ok     action=accept
+  standstill_bilateral                             status=risk   action=request_amendment
+Oracle complete.
+=== TEST LOG ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /verifier
+plugins: json-ctrf-0.3.5
+collecting ... collected 7 items
+
+../verifier/test_outputs.py::test_review_structure PASSED                [ 14%]
+../verifier/test_outputs.py::test_entry_schema PASSED                    [ 28%]
+../verifier/test_outputs.py::test_status_matches_expected PASSED         [ 42%]
+../verifier/test_outputs.py::test_action_matches_expected PASSED         [ 57%]
+../verifier/test_outputs.py::test_found_matches_expected PASSED          [ 71%]
+../verifier/test_outputs.py::test_excerpts_ground_their_findings PASSED  [ 85%]
+../verifier/test_outputs.py::test_excerpts_within_length_cap PASSED      [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../verifier/test_outputs.py::test_review_structure
+PASSED ../verifier/test_outputs.py::test_entry_schema
+PASSED ../verifier/test_outputs.py::test_status_matches_expected
+PASSED ../verifier/test_outputs.py::test_action_matches_expected
+PASSED ../verifier/test_outputs.py::test_found_matches_expected
+PASSED ../verifier/test_outputs.py::test_excerpts_ground_their_findings
+PASSED ../verifier/test_outputs.py::test_excerpts_within_length_cap
+============================== 7 passed in 0.07s ===============================
